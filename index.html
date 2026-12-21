@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор двускатной кровли</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="calc-wrapper">
+        <header class="calc-header">
+            <h1>Калькулятор двускатной кровли</h1>
+            <p class="calc-subtitle">Рассчитайте площадь, угол наклона и ориентировочную стоимость материалов за 1
+                минуту</p>
+        </header>
+
+        <form id="roofForm" class="calc-form" novalidate>
+
+            <!-- Шаг 1: Геометрия дома -->
+            <section class="calc-step" data-step="1">
+                <h2><span class="step-num">1</span> Геометрия дома</h2>
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Ширина дома, м <em>*</em></span>
+                        <input type="number" name="width" id="width" min="1" max="50" step="0.1" value="10" required>
+                    </label>
+                    <label class="field">
+                        <span>Длина дома, м <em>*</em></span>
+                        <input type="number" name="length" id="length" min="1" max="100" step="0.1" value="12" required>
+                    </label>
+                    <label class="field">
+                        <span>Высота конька, м <em>*</em></span>
+                        <input type="number" name="height" id="height" min="0.1" max="20" step="0.1" value="2.5"
+                            required>
+                    </label>
+                    <label class="field">
+                        <span>Свес карнизный, м</span>
+                        <input type="number" name="eaveOverhang" id="eaveOverhang" min="0" max="2" step="0.1"
+                            value="0.5">
+                    </label>
+                    <label class="field">
+                        <span>Свес фронтонный, м</span>
+                        <input type="number" name="gableOverhang" id="gableOverhang" min="0" max="2" step="0.1"
+                            value="0.4">
+                    </label>
+                </div>
+            </section>
+
+            <!-- Шаг 2: Форма крыши -->
+            <section class="calc-step" data-step="2">
+                <h2><span class="step-num">2</span> Форма крыши</h2>
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Тип крыши</span>
+                        <select name="roofType" id="roofType">
+                            <option value="symmetrical" selected>Симметричная</option>
+                            <option value="asymmetrical">Асимметричная</option>
+                        </select>
+                    </label>
+                    <label class="field">
+                        <span>Угол наклона, ° (если известен)</span>
+                        <input type="number" name="angle" id="angle" min="1" max="60" step="0.1"
+                            placeholder="Рассчитается автоматически">
+                    </label>
+                </div>
+                <div class="field-grid" id="asymFields" hidden>
+                    <label class="field">
+                        <span>Высота конька для 2-го ската, м</span>
+                        <input type="number" name="height2" id="height2" min="0.1" max="20" step="0.1" value="2.5">
+                    </label>
+                </div>
+            </section>
+
+            <!-- Шаг 3: Кровельное покрытие -->
+            <section class="calc-step" data-step="3">
+                <h2><span class="step-num">3</span> Кровельное покрытие</h2>
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Тип материала</span>
+                        <select name="material" id="material">
+                            <option value="metalTile" selected>Металлочерепица</option>
+                            <option value="profSheet">Профнастил</option>
+                            <option value="flexTile">Гибкая черепица</option>
+                            <option value="ondulin">Ондулин</option>
+                            <option value="slate">Шифер</option>
+                            <option value="seam">Фальцевая кровля</option>
+                        </select>
+                    </label>
+                    <label class="field" id="sheetFields">
+                        <span>Эффективная ширина листа, м</span>
+                        <input type="number" name="effectiveWidth" id="effectiveWidth" min="0.2" max="2" step="0.01"
+                            value="1.1">
+                    </label>
+                    <label class="field" id="sheetLengthField">
+                        <span>Эффективная длина листа, м</span>
+                        <input type="number" name="effectiveLength" id="effectiveLength" min="0.5" max="6" step="0.01"
+                            value="1.8">
+                    </label>
+                    <label class="field" id="packField" hidden>
+                        <span>Площадь упаковки, м²</span>
+                        <input type="number" name="packArea" id="packArea" min="1" max="20" step="0.1" value="3">
+                    </label>
+                </div>
+            </section>
+
+            <!-- Шаг 4: Дополнительно -->
+            <section class="calc-step" data-step="4">
+                <h2><span class="step-num">4</span> Дополнительно</h2>
+                <div class="field-grid">
+                    <label class="field checkbox-field">
+                        <input type="checkbox" name="attic" id="attic">
+                        <span>Есть мансарда</span>
+                    </label>
+                    <label class="field">
+                        <span>Количество труб, шт.</span>
+                        <input type="number" name="pipes" id="pipes" min="0" max="10" step="1" value="0">
+                    </label>
+                    <label class="field">
+                        <span>Шаг стропил, м</span>
+                        <input type="number" name="rafterStep" id="rafterStep" min="0.3" max="1.5" step="0.05"
+                            value="0.6">
+                    </label>
+                </div>
+            </section>
+
+            <div class="calc-actions">
+                <button type="submit" class="btn-primary" id="calculateBtn">Рассчитать</button>
+                <button type="button" class="btn-secondary" id="resetBtn">Сбросить</button>
+            </div>
+
+            <div id="formError" class="form-error" hidden></div>
+        </form>
+
+        <!-- Результаты -->
+        <section id="results" class="calc-results" hidden>
+            <h2>Результаты расчёта</h2>
+
+            <div id="warnings" class="warnings" hidden></div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <span class="result-label">Угол наклона</span>
+                    <span class="result-value" id="resAngle">—</span>
+                    <span class="result-sub" id="resAnglePercent">—</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Длина стропила</span>
+                    <span class="result-value" id="resRafter">—</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Площадь одного ската</span>
+                    <span class="result-value" id="resSlopeArea">—</span>
+                </div>
+                <div class="result-card result-card--highlight">
+                    <span class="result-label">Общая площадь кровли</span>
+                    <span class="result-value" id="resTotalArea">—</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Количество материала</span>
+                    <span class="result-value" id="resMaterialQty">—</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Длина конька</span>
+                    <span class="result-value" id="resRidge">—</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Карнизные планки</span>
+                    <span class="result-value" id="resEave">—</span>
+                </div>
+                <div class="result-card">
+                    <span class="result-label">Торцевые планки</span>
+                    <span class="result-value" id="resGable">—</span>
+                </div>
+            </div>
+
+            <div class="cost-block">
+                <h3>Ориентировочная стоимость</h3>
+                <div class="cost-range" id="resCostRange">—</div>
+                <ul class="cost-breakdown" id="resCostBreakdown"></ul>
+                <p class="cost-note">Расчёт ориентировочный. Точная смета — после замера. Не является офертой.</p>
+            </div>
+
+            <div class="cta-block">
+                <p>Хотите точный расчёт и замер?</p>
+                <button type="button" class="btn-primary btn-cta" id="ctaBtn">Получить точный расчёт и замер</button>
+            </div>
+        </section>
+
+        <!-- Форма захвата лида -->
+        <section id="leadSection" class="lead-section" hidden>
+            <h3>Оставьте контакты — пришлём точную смету</h3>
+            <form id="leadForm" class="lead-form" novalidate>
+                <label class="field">
+                    <span>Имя</span>
+                    <input type="text" name="name" id="leadName" required>
+                </label>
+                <label class="field">
+                    <span>Телефон</span>
+                    <input type="tel" name="phone" id="leadPhone" placeholder="+7 (___) ___-__-__" required>
+                </label>
+                <label class="field">
+                    <span>Город</span>
+                    <input type="text" name="city" id="leadCity" required>
+                </label>
+                <button type="submit" class="btn-primary">Отправить заявку</button>
+            </form>
+            <div id="leadSuccess" class="lead-success" hidden>
+                Спасибо! Заявка принята. Мы свяжемся с вами в ближайшее время.
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
